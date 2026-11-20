@@ -15,6 +15,8 @@
 #include <ObjLoader.h>
 #include <Mesh.h>
 #include <Framebuffer.h>
+#include <Bloom.h>
+#include <MsaaFramebuffer.h>
 
 void 
 glInit()
@@ -58,6 +60,8 @@ main()
         Shader screenShader{ HELLO_SHADER_DIR "/screen.vert", HELLO_SHADER_DIR "/screen.frag" };
 
         Framebuffer sceneFramebuffer;
+        MsaaFramebuffer msaaFramebuffer{4};
+        Bloom bloom;
 
         const float screenVertices[] = {
             -1.0f, -1.0f, 0.0f, 0.0f,
@@ -186,6 +190,7 @@ main()
                 shader.reload();
                 lightShader.reload();
                 screenShader.reload();
+                bloom.reload();
             }
             reloadWasPressed = reloadPressed;
 
@@ -254,7 +259,9 @@ main()
                 continue;
 
             sceneFramebuffer.resize(width, height);
-            sceneFramebuffer.bind();
+            msaaFramebuffer.resize(width, height);
+            msaaFramebuffer.bind();
+            glEnable(GL_MULTISAMPLE);
 
             glViewport(0, 0, width, height);
             glEnable(GL_CULL_FACE);
@@ -265,12 +272,7 @@ main()
             shader.use();
 
             float t = (float)glfwGetTime();
-            //Mat4 model = Mat4::scale(2.0f, 1.0f, 0.5f);
             Mat4 model = Mat4::identity();
-            //Mat4 model = Mat4::multiply(
-            //    Mat4::rotateY(t),
-            //    Mat4::rotateX(t * 0.6f)
-            //);
             Mat4 view = camera.getViewMatrix();
             Mat4 projection = Mat4::perspective(
                 45.0f * 3.14159265f / 180.0f,
@@ -313,6 +315,9 @@ main()
 
             VertexArray::unbind();
 
+            msaaFramebuffer.resolveTo(sceneFramebuffer);
+            bloom.process(sceneFramebuffer, width, height);
+
             Framebuffer::bindDefault();
             glViewport(0, 0, width, height);
             glDisable(GL_DEPTH_TEST);
@@ -322,7 +327,10 @@ main()
             glDisable(GL_FRAMEBUFFER_SRGB);
             screenShader.use();
             sceneFramebuffer.bindColorTexture(0);
+            bloom.bindTexture(1);
             screenShader.setInt("screenTexture", 0);
+            screenShader.setInt("bloomTexture", 1);
+            screenShader.setFloat("bloomStrength", 0.6f);
             screenShader.setInt("effectMode", effectMode);
             screenShader.setFloat("exposure", exposure);
             screenVAO.bind();

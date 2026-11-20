@@ -21,13 +21,7 @@ Texture2D::Texture2D(const std::string& path,
     };
 
     if (!pixels)
-    {
-        const char* reason = stbi_failure_reason();
-        throw std::runtime_error(
-            "Cannot load texture: " + path + "\n" +
-            (reason != nullptr ? reason : "Unknown image error")
-        );
-    }
+        throw std::runtime_error("Cannot load texture: " + path + "\n" + (stbi_failure_reason()!= nullptr? stbi_failure_reason(): "Unknown image error"));
 
     GLint maxTextureSize = 0;
     glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maxTextureSize);
@@ -63,7 +57,8 @@ Texture2D::Texture2D(Texture2D&& other) noexcept
       height(std::exchange(other.height, 0))
 {}
 
-Texture2D& Texture2D::operator=(Texture2D&& other) noexcept
+Texture2D& 
+Texture2D::operator=(Texture2D&& other) noexcept
 {
     if (this != &other)
     {
@@ -84,7 +79,8 @@ void Texture2D::bind(GLuint unit) const
     glBindTexture(GL_TEXTURE_2D, id);
 }
 
-void Texture2D::setFiltering(GLenum minFilter, GLenum magFilter) const
+void Texture2D::setFiltering(GLenum minFilter, 
+                             GLenum magFilter) const
 {
     if (magFilter != GL_NEAREST && magFilter != GL_LINEAR)
         throw std::invalid_argument("Texture magnification requires GL_NEAREST or GL_LINEAR.");
@@ -95,7 +91,8 @@ void Texture2D::setFiltering(GLenum minFilter, GLenum magFilter) const
 }
 
 void 
-Texture2D::setWrapping(GLenum wrapS, GLenum wrapT) const
+Texture2D::setWrapping(GLenum wrapS, 
+                      GLenum wrapT) const
 {
     bind();
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, wrapS);

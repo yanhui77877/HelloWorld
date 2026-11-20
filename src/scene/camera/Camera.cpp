@@ -7,10 +7,10 @@ Camera::Camera(const Vec3& initialPosition)
       pitch(0.0f),
       movementSpeed(2.0f),
       mouseSensitivity(0.1f)
-{
-}
+{}
 
-void Camera::rotate(float mouseOffsetX, float mouseOffsetY)
+void Camera::rotate(float mouseOffsetX, 
+                    float mouseOffsetY)
 {
     yaw += mouseOffsetX * mouseSensitivity;
     pitch += mouseOffsetY * mouseSensitivity;
@@ -21,7 +21,9 @@ void Camera::rotate(float mouseOffsetX, float mouseOffsetY)
         pitch = -89.0f;
 }
 
-void Camera::move(float forwardInput, float rightInput, float deltaTime)
+void Camera::move(float forwardInput, 
+                  float rightInput, 
+                  float deltaTime)
 {
     Vec3 forward = getFront();
     Vec3 right = normalize(cross(forward, worldUp));

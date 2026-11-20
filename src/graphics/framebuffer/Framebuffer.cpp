@@ -5,14 +5,14 @@
 Framebuffer::Framebuffer()
 {
     glGenFramebuffers(1, &id);
-    glBindFramebuffer(GL_FRAMEBUFFER, id);
-
+    bind();
     glGenTextures(1, &colorTexture);
     glBindTexture(GL_TEXTURE_2D, colorTexture);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorTexture, 0);
     glDrawBuffer(GL_COLOR_ATTACHMENT0);
 
@@ -33,11 +33,11 @@ Framebuffer::~Framebuffer()
 }
 
 void
-Framebuffer::resize(int newWidth, int newHeight)
+Framebuffer::resize(int newWidth, 
+                    int newHeight)
 {
     if (newWidth <= 0 || newHeight <= 0)
         throw std::runtime_error("Framebuffer dimensions must be positive");
-
     if (width == newWidth && height == newHeight)
         return;
 
@@ -63,6 +63,12 @@ void
 Framebuffer::bind() const
 {
     glBindFramebuffer(GL_FRAMEBUFFER, id);
+}
+
+void
+Framebuffer::bindDraw() const
+{
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, id);
 }
 
 void

@@ -2,8 +2,10 @@
 
 in vec2 uv;
 uniform sampler2D screenTexture;
+uniform sampler2D bloomTexture;
 uniform int effectMode;
 uniform float exposure;
+uniform float bloomStrength;
 out vec4 color;
 
 vec3
@@ -18,11 +20,11 @@ void
 main()
 {
     vec3 hdrColor = texture(screenTexture, uv).rgb;
+    vec3 bloomColor = texture(bloomTexture, uv).rgb;
+    hdrColor += bloomStrength*bloomColor;
 
-vec3 exposedColor = hdrColor * exposure;
-
-vec3 mapped =
-    exposedColor / (exposedColor + vec3(1.0));
+    vec3 exposedColor = hdrColor*exposure;
+    vec3 mapped = exposedColor/(exposedColor + vec3(1.0));
 
     color = vec4(linearToSRGB(mapped), 1.0);
 }

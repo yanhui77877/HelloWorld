@@ -43,7 +43,8 @@ void VertexArray::unbind()
     glBindVertexArray(0);
 }
 
-void VertexArray::setAttribute(
+void 
+VertexArray::setAttribute(
     GLuint index,
     GLint componentCount,
     GLenum type,

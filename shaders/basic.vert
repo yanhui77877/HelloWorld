@@ -12,10 +12,10 @@ out vec3 vWorldPosition;
 out vec3 vWorldNormal;
 
 void main() {
-  gl_Position = transform * vec4(position, 1.0);
+  gl_Position = transform*vec4(position, 1.0);
 
   vTexCoord = texcoord;
-  vWorldPosition = (model * vec4(position, 1.0)).xyz;
+  vWorldPosition = (model*vec4(position, 1.0)).xyz;
   mat3 normalMatrix = transpose(inverse(mat3(model)));
-  vWorldNormal = normalMatrix * normal;
+  vWorldNormal = normalMatrix*normal;
 }

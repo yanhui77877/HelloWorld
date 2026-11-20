@@ -57,11 +57,8 @@ main()
   vec3 ambientColor = vec3(1.0);
   vec3 finalAmbient = baseColor.rgb*ambientStrength*ambientColor;
 
-  vec3 result = finalAmbient
-      + calculatePointLight(lightPos, lightColour, lightIntensity,
-                            N, V, baseColor.rgb, specularMask)
-      + calculatePointLight(secondLightPos, secondLightColour, secondLightIntensity,
-                            N, V, baseColor.rgb, specularMask);
+  vec3 result = finalAmbient + calculatePointLight(lightPos, lightColour, lightIntensity, N, V, baseColor.rgb, specularMask)
+                             + calculatePointLight(secondLightPos, secondLightColour, secondLightIntensity, N, V, baseColor.rgb, specularMask);
 
   color = vec4(result, baseColor.a);
 }

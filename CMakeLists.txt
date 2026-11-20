@@ -4,7 +4,6 @@ project(hello_window LANGUAGES C CXX)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
-# 所有第三方源码均随仓库提供；配置阶段不联网，也不依赖仓库外目录。
 set(GLFW_LIBRARY_TYPE STATIC CACHE STRING "Build bundled GLFW statically" FORCE)
 set(GLFW_BUILD_DOCS     OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_TESTS    OFF CACHE BOOL "" FORCE)
@@ -12,8 +11,6 @@ set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(GLFW_INSTALL        OFF CACHE BOOL "" FORCE)
 add_subdirectory(third_party/glfw)
 
-# glad: 去 https://glad.dav1d.de 生成（GL 4.6 / Core / C-C++），
-# 把 zip 里的 include/ 和 src/glad.c 放到 third_party/glad/ 下
 add_library(glad STATIC third_party/glad/src/glad.c)
 target_include_directories(glad PUBLIC third_party/glad/include)
 

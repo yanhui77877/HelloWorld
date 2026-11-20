@@ -15,6 +15,7 @@ public:
 
     void resize(int width, int height);
     void bind() const;
+    void bindDraw() const;
     static void bindDefault();
     void bindColorTexture(GLuint unit = 0) const;
 
