@@ -6,6 +6,7 @@ CMakeUserPresets.json
 *.user
 *.suo
 *.obj
+!/assets/models/**/*.obj
 *.pdb
 *.ilk
 *.exe
